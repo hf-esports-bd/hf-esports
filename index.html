@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HF E-SPORTS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d12;color:white;font-family:Arial,sans-serif}
+header{background:#101b22;padding:22px;text-align:center;border-bottom:2px solid #00ff88}
+header h1{color:#00ff88;margin:0;font-size:28px}
+header p{color:#aaa;margin-bottom:0}
+nav{display:flex;justify-content:space-around;background:#14212a;padding:14px;position:sticky;top:0}
+nav a{color:white;text-decoration:none;font-size:13px}
+.container{padding:18px;max-width:650px;margin:auto}
+.hero{background:linear-gradient(135deg,#123b30,#10202a);padding:25px;border-radius:14px;text-align:center;margin-top:18px}
+.hero h2{color:#00ff88}
+.btn{background:#00e878;color:#001b10;border:0;padding:12px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
+.card{background:#14212a;padding:18px;border-radius:12px;margin:15px 0;border:1px solid #263b43}
+.card h3{color:#00ff88;margin-top:0}
+input,select{width:100%;padding:12px;margin:8px 0;background:#09141b;color:white;border:1px solid #38515a;border-radius:7px}
+.status{color:#00ff88;font-weight:bold}
+footer{text-align:center;padding:25px;color:#999}
+</style>
+</head>
+<body>
+<header>
+<h1>HF E-SPORTS</h1>
+<p>Bangladesh Free Fire Tournament Organization</p>
+</header>
+<nav>
+<a href="#home">Home</a>
+<a href="#tournaments">Tournaments</a>
+<a href="#register">Register</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="container">
+<section class="hero" id="home">
+<h2>WELCOME TO HF E-SPORTS</h2>
+<p>Play Tournament • Book Your Slot • Win Rewards</p>
+<button class="btn" onclick="document.getElementById('tournaments').scrollIntoView()">Explore Tournaments</button>
+</section>
+<section id="tournaments">
+<h2>Available Tournaments</h2>
+<div class="card">
+<h3>Free Fire Squad Tournament</h3>
+<p>Mode: Squad</p>
+<p>Entry Fee: ৳30</p>
+<p>Total Prize Pool: ৳100</p>
+<p class="status">Registration Open</p>
+<button class="btn" onclick="document.getElementById('register').scrollIntoView()">Book Slot</button>
+</div>
+<div class="card">
+<h3>Free Fire Solo Tournament</h3>
+<p>Mode: Solo</p>
+<p class="status">Coming Soon</p>
+</div>
+</section>
+<section id="register" class="card">
+<h2>Player Registration</h2>
+<form id="registrationForm">
+<input id="playerName" placeholder="Your Name" required>
+<input id="gameUID" placeholder="Free Fire UID" required>
+<input id="phone" placeholder="Mobile Number" required>
+<select id="mode">
+<option value="Squad">Squad Tournament</option>
+<option value="Solo">Solo Tournament</option>
+</select>
+<button class="btn" type="submit">Submit Registration</button>
+</form>
+<p id="message"></p>
+</section>
+<section id="contact" class="card">
+<h3>Contact HF E-SPORTS</h3>
+<p>For Tournament Information and Slot Booking</p>
+<p>Bangladesh</p>
+</section>
+</div>
+<footer>© 2026 HF E-SPORTS. All Rights Reserved.</footer>
+<script>
+document.getElementById("registrationForm").addEventListener("submit",function(e){
+e.preventDefault();
+const player={
+name:document.getElementById("playerName").value,
+uid:document.getElementById("gameUID").value,
+phone:document.getElementById("phone").value,
+mode:document.getElementById("mode").value
+};
+document.getElementById("message").textContent=
+"Registration form submitted locally. Server connection is not configured yet.";
+console.log(player);
+});
+</script>
+</body>
+</html>
